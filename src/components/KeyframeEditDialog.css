@@ -1,0 +1,275 @@
+/* 关键帧编辑覆盖层 */
+.keyframe-edit-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+}
+
+/* 编辑对话框 */
+.keyframe-edit-dialog {
+  background: linear-gradient(145deg, rgba(30, 30, 30, 0.95) 0%, rgba(20, 20, 20, 0.98) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  min-width: 400px;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+
+/* 编辑头部 */
+.edit-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+.edit-header h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 8px 0;
+  color: #4fc3f7;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.edit-header p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* 编辑内容 */
+.edit-content {
+  padding: 24px;
+}
+
+/* 相机预览 */
+.camera-preview {
+  margin-bottom: 24px;
+}
+
+.preview-section {
+  margin-bottom: 20px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.preview-section h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px 0;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.coord-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.coord-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(79, 195, 247, 0.1);
+  border: 1px solid rgba(79, 195, 247, 0.2);
+  border-radius: 6px;
+}
+
+.coord-item label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+}
+
+.coord-item span {
+  font-size: 12px;
+  color: #4fc3f7;
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+}
+
+/* 操作指南 */
+.edit-instructions {
+  padding: 16px;
+  background: rgba(79, 195, 247, 0.1);
+  border: 1px solid rgba(79, 195, 247, 0.3);
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.edit-instructions h4 {
+  margin: 0 0 12px 0;
+  color: #4fc3f7;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.edit-instructions ul {
+  margin: 0;
+  padding-left: 20px;
+  list-style: none;
+}
+
+.edit-instructions li {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 6px;
+  position: relative;
+  line-height: 1.4;
+}
+
+.edit-instructions li::before {
+  content: '→';
+  color: #4fc3f7;
+  position: absolute;
+  left: -16px;
+  font-weight: bold;
+}
+
+.edit-instructions strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* 编辑操作按钮 */
+.edit-actions {
+  display: flex;
+  gap: 12px;
+  padding: 20px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 0 0 16px 16px;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cancel-btn {
+  background: linear-gradient(135deg, rgba(244, 67, 54, 0.8) 0%, rgba(211, 47, 47, 0.9) 100%);
+  color: white;
+  border: 1px solid rgba(244, 67, 54, 0.6);
+}
+
+.cancel-btn:hover {
+  background: linear-gradient(135deg, rgba(244, 67, 54, 0.9) 0%, rgba(183, 28, 28, 1) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4);
+}
+
+.confirm-btn {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.8) 0%, rgba(56, 142, 60, 0.9) 100%);
+  color: white;
+  border: 1px solid rgba(76, 175, 80, 0.6);
+}
+
+.confirm-btn:hover {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.9) 0%, rgba(46, 125, 50, 1) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+/* 滚动条样式 */
+.keyframe-edit-dialog::-webkit-scrollbar {
+  width: 6px;
+}
+
+.keyframe-edit-dialog::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.keyframe-edit-dialog::-webkit-scrollbar-thumb {
+  background: rgba(79, 195, 247, 0.6);
+  border-radius: 3px;
+}
+
+.keyframe-edit-dialog::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 195, 247, 0.8);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .keyframe-edit-dialog {
+    margin: 20px;
+    min-width: auto;
+    max-width: none;
+  }
+  
+  .coord-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .edit-actions {
+    flex-direction: column;
+  }
+  
+  .action-btn {
+    width: 100%;
+  }
+}
+
+/* 动画效果 */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.keyframe-edit-dialog {
+  animation: fadeInScale 0.3s ease-out;
+}
+
+/* 实时更新动画 */
+@keyframes pulse-update {
+  0% {
+    border-color: rgba(79, 195, 247, 0.2);
+  }
+  50% {
+    border-color: rgba(79, 195, 247, 0.6);
+  }
+  100% {
+    border-color: rgba(79, 195, 247, 0.2);
+  }
+}
+
+.coord-item {
+  animation: pulse-update 2s infinite;
+}

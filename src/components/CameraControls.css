@@ -1,0 +1,474 @@
+/* 相机控制面板 */
+.camera-controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(30, 30, 30, 0.95);
+  backdrop-filter: blur(15px);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  min-width: 280px;
+  max-width: 320px;
+  z-index: 1001;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+
+.camera-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.camera-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4fc3f7;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.expand-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.expand-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.camera-content {
+  padding: 16px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+/* 相机信息显示 */
+.camera-info {
+  margin-bottom: 20px;
+}
+
+.info-section {
+  margin-bottom: 16px;
+}
+
+.info-section h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px 0;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-item label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+}
+
+.info-item span {
+  font-size: 11px;
+  color: #4fc3f7;
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+}
+
+/* 预设视角 */
+.preset-views {
+  margin-bottom: 20px;
+}
+
+.preset-views h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px 0;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.preset-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.preset-btn {
+  padding: 8px 12px;
+  background: linear-gradient(135deg, rgba(79, 195, 247, 0.2) 0%, rgba(41, 182, 246, 0.3) 100%);
+  border: 1px solid rgba(79, 195, 247, 0.4);
+  border-radius: 6px;
+  color: #4fc3f7;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.preset-btn:hover {
+  background: linear-gradient(135deg, rgba(79, 195, 247, 0.3) 0%, rgba(41, 182, 246, 0.4) 100%);
+  border-color: #4fc3f7;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(79, 195, 247, 0.3);
+}
+
+/* 微调控制 */
+.fine-controls {
+  margin-bottom: 20px;
+}
+
+.fine-controls h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px 0;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.control-group {
+  margin-bottom: 12px;
+}
+
+.control-group label {
+  display: block;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.control-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.control-buttons button {
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.control-buttons button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #4fc3f7;
+  color: #4fc3f7;
+  transform: translateY(-1px);
+}
+
+/* 添加关键帧区域 */
+.add-keyframe-section {
+  margin-bottom: 20px;
+  padding: 16px;
+  background: rgba(76, 175, 80, 0.1);
+  border: 1px solid rgba(76, 175, 80, 0.3);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.add-keyframe-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #66bb6a 0%, #4caf50 100%);
+  border: 1px solid #4caf50;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 8px;
+}
+
+.add-keyframe-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+.add-keyframe-btn:disabled {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.5);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.keyframe-hint {
+  margin: 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  font-style: italic;
+}
+
+/* 操作提示 */
+.camera-tips {
+  padding: 12px;
+  background: rgba(79, 195, 247, 0.1);
+  border: 1px solid rgba(79, 195, 247, 0.3);
+  border-radius: 8px;
+  margin-top: 16px;
+}
+
+.camera-tips h4 {
+  margin: 0 0 8px 0;
+  color: #4fc3f7;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.camera-tips ul {
+  margin: 0;
+  padding-left: 16px;
+  list-style: none;
+}
+
+.camera-tips li {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 4px;
+  position: relative;
+}
+
+.camera-tips li::before {
+  content: '•';
+  color: #4fc3f7;
+  position: absolute;
+  left: -12px;
+}
+
+.camera-tips strong {
+  color: #fff;
+}
+
+/* 滚动条样式 */
+.camera-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.camera-content::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+.camera-content::-webkit-scrollbar-thumb {
+  background: rgba(79, 195, 247, 0.6);
+  border-radius: 2px;
+}
+
+.camera-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 195, 247, 0.8);
+}
+
+/* 编辑模式样式 */
+.camera-controls.editing-mode {
+  border: 2px solid #ff9800;
+  box-shadow: 0 8px 32px rgba(255, 152, 0, 0.4);
+  background: rgba(40, 30, 20, 0.95);
+}
+
+.camera-controls.editing-mode .camera-title {
+  color: #ff9800;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.edit-btn.cancel-btn {
+  background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+  color: white;
+}
+
+.edit-btn.cancel-btn:hover {
+  background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(244, 67, 54, 0.4);
+}
+
+.edit-btn.confirm-btn {
+  background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+  color: white;
+}
+
+.edit-btn.confirm-btn:hover {
+  background: linear-gradient(135deg, #388e3c 0%, #2e7d32 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+
+/* 编辑模式提示 */
+.edit-mode-tips {
+  padding: 16px;
+  background: linear-gradient(135deg, rgba(255, 152, 0, 0.15) 0%, rgba(255, 193, 7, 0.1) 100%);
+  border: 1px solid rgba(255, 152, 0, 0.4);
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.edit-mode-tips h4 {
+  margin: 0 0 12px 0;
+  color: #ff9800;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.edit-instructions p {
+  margin: 0 0 8px 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.4;
+}
+
+.edit-instructions ul {
+  margin: 8px 0;
+  padding-left: 16px;
+  list-style: none;
+}
+
+.edit-instructions li {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 4px;
+  position: relative;
+}
+
+.edit-instructions li::before {
+  content: '→';
+  color: #ff9800;
+  position: absolute;
+  left: -12px;
+  font-weight: bold;
+}
+
+.edit-instructions strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.confirm-hint {
+  margin-top: 12px !important;
+  padding: 8px 12px;
+  background: rgba(255, 152, 0, 0.1);
+  border-radius: 6px;
+  border-left: 3px solid #ff9800;
+  font-style: italic;
+}
+
+/* 编辑模式下高亮相机信息 */
+.camera-controls.editing-mode .info-item {
+  background: rgba(255, 152, 0, 0.1);
+  border-color: rgba(255, 152, 0, 0.3);
+}
+
+.camera-controls.editing-mode .info-item span {
+  color: #ff9800;
+}
+
+/* 编辑模式动画 */
+@keyframes editing-pulse {
+  0%, 100% {
+    box-shadow: 0 8px 32px rgba(255, 152, 0, 0.4);
+  }
+  50% {
+    box-shadow: 0 8px 32px rgba(255, 152, 0, 0.7);
+  }
+}
+
+.camera-controls.editing-mode {
+  animation: editing-pulse 2s infinite;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .camera-controls {
+    position: fixed;
+    top: auto;
+    bottom: 220px;
+    right: 10px;
+    left: 10px;
+    max-width: none;
+    min-width: auto;
+  }
+  
+  .preset-buttons {
+    grid-template-columns: 1fr;
+  }
+  
+  .control-buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .edit-actions {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .edit-btn {
+    width: 28px;
+    height: 28px;
+  }
+}
