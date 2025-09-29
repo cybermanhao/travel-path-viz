@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>测试路径</name>
+    <description>用于测试发光路径动画的简单KML文件</description>
+    <Placemark>
+      <name>测试路径</name>
+      <LineString>
+        <tessellate>1</tessellate>
+        <coordinates>
+          116.397428,39.90923,100
+          116.407428,39.91923,120
+          116.417428,39.92923,140
+          116.427428,39.93923,160
+          116.437428,39.94923,180
+          116.447428,39.95923,200
+          116.457428,39.96923,220
+          116.467428,39.97923,240
+          116.477428,39.98923,260
+          116.487428,39.99923,280
+        </coordinates>
+      </LineString>
+    </Placemark>
+  </Document>
+</kml>

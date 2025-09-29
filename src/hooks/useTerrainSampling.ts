@@ -6,11 +6,16 @@ export const useTerrainSampling = (viewer: Cesium.Viewer | null) => {
   
   // 采样地形高度的核心函数
   const sampleTerrainHeights = useCallback(async (pathPoints: PathPoint[]): Promise<PathPoint[]> => {
-    if (!viewer || !pathPoints.length) return pathPoints
+    if (!viewer || !pathPoints.length) {
+      console.log('地形采样跳过：无viewer或路径点')
+      return pathPoints
+    }
 
     try {
+      console.log(`开始地形采样，输入${pathPoints.length}个路径点`)
+
       // 转换为 Cesium 坐标格式
-      const positions = pathPoints.map(point => 
+      const positions = pathPoints.map(point =>
         Cesium.Cartographic.fromDegrees(point.longitude, point.latitude)
       )
 
@@ -21,12 +26,16 @@ export const useTerrainSampling = (viewer: Cesium.Viewer | null) => {
         positions
       )
 
+      console.log(`地形采样完成，获得${sampledPositions.length}个采样点`)
+
       // 将结果转换回我们的格式
-      return sampledPositions.map((pos, index) => ({
+      const result = sampledPositions.map((pos, index) => ({
         longitude: Cesium.Math.toDegrees(pos.longitude),
         latitude: Cesium.Math.toDegrees(pos.latitude),
         altitude: pos.height || pathPoints[index].altitude || 0
       }))
+
+      return result
 
     } catch (error) {
       console.warn('地形采样失败，使用原始高度:', error)

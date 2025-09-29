@@ -1,5 +1,5 @@
 import React, { useState, useRef, useCallback } from 'react'
-import { Plus, Eye, EyeOff, Lock, Unlock, Trash2, Play, Pause } from 'lucide-react'
+import { Plus, Eye, EyeOff, Lock, Unlock, Trash2, Play, Pause, Settings } from 'lucide-react'
 import { VideoTrack, TrackItem, TimelineState, DragData } from '../types/videoTrack'
 import './VideoTracks.css'
 
@@ -8,13 +8,15 @@ interface VideoTracksProps {
   onTimelineChange: (state: Partial<TimelineState>) => void
   onPlayItem: (item: TrackItem) => void
   onRemoveItem: (trackId: string, itemId: string) => void
+  onEditItem?: (item: TrackItem) => void
 }
 
 const VideoTracks: React.FC<VideoTracksProps> = ({
   timelineState,
   onTimelineChange,
   onPlayItem,
-  onRemoveItem
+  onRemoveItem,
+  onEditItem
 }) => {
   const [draggedItem, setDraggedItem] = useState<TrackItem | null>(null)
   const [dragOverTrack, setDragOverTrack] = useState<string | null>(null)
@@ -127,11 +129,11 @@ const VideoTracks: React.FC<VideoTracksProps> = ({
       newItem = {
         id: `item-${Date.now()}`,
         type: 'path-animation',
-        name: '路径动画',
+        name: dragData.data.name || '路径动画',
         startTime: dropTime,
         duration: dragData.data.duration || 30,
         data: dragData.data,
-        color: '#4fc3f7'
+        color: dragData.data.settings?.color || '#4fc3f7'
       }
     } else if (dragData.type === 'element') {
       newItem = {
@@ -185,7 +187,15 @@ const VideoTracks: React.FC<VideoTracksProps> = ({
       <div className="tracks-header">
         <div className="track-controls-header">
           <span>视频轨道</span>
-          <button onClick={addTrack} className="add-track-btn" title="添加轨道">
+          <button
+            onClick={() => {
+              console.log('点击添加轨道按钮')
+              addTrack()
+            }}
+            className="add-track-btn"
+            title="添加轨道"
+            style={{ backgroundColor: '#4fc3f7', border: 'none' }}
+          >
             <Plus size={16} />
           </button>
         </div>
@@ -292,6 +302,15 @@ const VideoTracks: React.FC<VideoTracksProps> = ({
                       >
                         <Play size={12} />
                       </button>
+                      {onEditItem && item.type === 'path-animation' && (
+                        <button
+                          onClick={() => onEditItem(item)}
+                          className="item-btn edit-btn"
+                          title="编辑设置"
+                        >
+                          <Settings size={12} />
+                        </button>
+                      )}
                       <button
                         onClick={() => onRemoveItem(track.id, item.id)}
                         className="item-btn delete-btn"

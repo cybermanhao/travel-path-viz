@@ -48,7 +48,7 @@ export const useTimeline = (viewer: Cesium.Viewer | null) => {
         pitch: camera.pitch,
         roll: camera.roll
       },
-      easing: 'ease-in-out',
+      bezierCurve: [0, 0, 1, 1], // 默认线性贝塞尔曲线
       name: `关键帧 ${keyframes.length + 1}`,
       color: `hsl(${(keyframes.length * 60) % 360}, 70%, 60%)`
     }
@@ -143,15 +143,28 @@ export const useTimeline = (viewer: Cesium.Viewer | null) => {
 
   // 更新关键帧的位置和方向
   const updateKeyframe = useCallback((keyframeId: string, newPosition: Cesium.Cartesian3, newOrientation: any) => {
-    setKeyframes(prev => prev.map(kf => 
-      kf.id === keyframeId 
-        ? { 
-            ...kf, 
+    setKeyframes(prev => prev.map(kf =>
+      kf.id === keyframeId
+        ? {
+            ...kf,
             position: newPosition,
             orientation: newOrientation
           }
         : kf
     ))
+  }, [])
+
+  // 更新关键帧的贝塞尔曲线
+  const updateKeyframeBezier = useCallback((keyframeId: string, bezierCurve: [number, number, number, number]) => {
+    setKeyframes(prev => prev.map(kf =>
+      kf.id === keyframeId
+        ? {
+            ...kf,
+            bezierCurve: bezierCurve
+          }
+        : kf
+    ))
+    console.log('贝塞尔曲线已更新:', keyframeId, bezierCurve)
   }, [])
 
   // 跳转到指定时间
@@ -193,7 +206,7 @@ export const useTimeline = (viewer: Cesium.Viewer | null) => {
 
     // 计算插值因子
     const factor = (time - beforeKeyframe.time) / (afterKeyframe.time - beforeKeyframe.time)
-    const easedFactor = applyEasing(factor, beforeKeyframe.easing)
+    const easedFactor = applyCubicBezier(factor, beforeKeyframe.bezierCurve)
 
     // 位置插值
     const interpolatedPosition = Cesium.Cartesian3.lerp(
@@ -217,19 +230,35 @@ export const useTimeline = (viewer: Cesium.Viewer | null) => {
   }, [viewer, keyframes])
 
   // 应用缓动函数
-  const applyEasing = (t: number, easing: string): number => {
-    switch (easing) {
-      case 'linear':
-        return t
-      case 'ease-in':
-        return t * t
-      case 'ease-out':
-        return 1 - (1 - t) * (1 - t)
-      case 'ease-in-out':
-        return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2
-      default:
-        return t
+  // 三次贝塞尔曲线插值函数
+  const applyCubicBezier = (t: number, controlPoints: [number, number, number, number]): number => {
+    const [x1, y1, x2, y2] = controlPoints
+
+    // 使用牛顿-拉夫逊法求解 x 对应的 t 值
+    const cubicBezierX = (t: number): number => {
+      const u = 1 - t
+      return 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t
     }
+
+    const cubicBezierXDerivative = (t: number): number => {
+      const u = 1 - t
+      return 3 * u * u * x1 + 6 * u * t * (x2 - x1) + 3 * t * t * (1 - x2)
+    }
+
+    // 牛顿-拉夫逊迭代
+    let tForX = t // 初始猜测
+    for (let i = 0; i < 8; i++) {
+      const x = cubicBezierX(tForX)
+      const dx = x - t
+      if (Math.abs(dx) < 1e-6) break
+      const derivative = cubicBezierXDerivative(tForX)
+      if (Math.abs(derivative) < 1e-6) break
+      tForX = tForX - dx / derivative
+    }
+
+    // 计算对应的 Y 值
+    const u = 1 - tForX
+    return 3 * u * u * tForX * y1 + 3 * u * tForX * tForX * y2 + tForX * tForX * tForX
   }
 
   // 播放动画
@@ -309,6 +338,7 @@ export const useTimeline = (viewer: Cesium.Viewer | null) => {
     removeKeyframe,
     moveKeyframe,
     updateKeyframe,
+    updateKeyframeBezier,
     seekTo,
     play,
     pause,

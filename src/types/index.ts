@@ -18,6 +18,8 @@ export interface PathPoint {
   altitude: number
 }
 
+export type LineEffectType = 'glow' | 'solid' | 'dashed' | 'arrow' | 'gradient'
+
 export interface AnimationSettings {
   duration: number
   easingFunction: Cesium.EasingFunction
@@ -25,6 +27,8 @@ export interface AnimationSettings {
   trailColor: Cesium.Color
   trailWidth: number
   glowPower: number
+  smoothMode?: boolean
+  lineEffect?: LineEffectType
 }
 
 export interface KMLData {

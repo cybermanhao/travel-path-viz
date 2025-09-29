@@ -48,13 +48,45 @@ export const useKMLLoader = (viewer: Cesium.Viewer | null) => {
       
       // 解析路径点
       const pathPoints = parseKMLPath(xmlDoc)
-      
-      // 加载 KML 数据源
-      const dataSource = await Cesium.KmlDataSource.load(file)
+      console.log('解析的路径点:', pathPoints.slice(0, 3), '...共', pathPoints.length, '个点')
+
+      // 加载 KML 数据源，配置选项来处理图像加载失败
+      const dataSource = await Cesium.KmlDataSource.load(file, {
+        camera: viewer.scene.camera,
+        canvas: viewer.scene.canvas,
+        // 禁用外部图像加载，避免billboard错误
+        clampToGround: true
+      })
+
+      // 处理数据源中的实体，移除有问题的billboard
+      const entities = dataSource.entities.values
+      for (let i = 0; i < entities.length; i++) {
+        const entity = entities[i]
+        if (entity.billboard && entity.billboard.image) {
+          // 如果有billboard图像，用简单的点替换
+          entity.billboard = undefined
+          entity.point = {
+            pixelSize: 8,
+            color: Cesium.Color.YELLOW,
+            outlineColor: Cesium.Color.BLACK,
+            outlineWidth: 2,
+            heightReference: Cesium.HeightReference.CLAMP_TO_GROUND
+          }
+        }
+      }
+
       await viewer.dataSources.add(dataSource)
-      
+
+      // 添加错误处理监听器
+      dataSource.errorEvent.addEventListener((dataSource, error) => {
+        console.warn('KML数据源错误:', error)
+        // 继续执行，不让错误中断流程
+      })
+
       // 飞到 KML 数据
       await viewer.flyTo(dataSource)
+
+      console.log(`KML数据源加载完成，包含${entities.length}个实体`)
       
       const newKmlData: KMLData = {
         dataSource,

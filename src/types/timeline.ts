@@ -9,7 +9,7 @@ export interface TimelineKeyframe {
     pitch: number
     roll: number
   }
-  easing: 'linear' | 'ease-in' | 'ease-out' | 'ease-in-out' | 'cubic-bezier'
+  bezierCurve: [number, number, number, number] // [x1, y1, x2, y2] 贝塞尔曲线控制点
   duration?: number // 到下一个关键帧的持续时间
   name?: string
   color?: string

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Upload, Play, Pause, Square, Plus, Trash2, Camera, MapPin, Mountain, Plane, Eye, Image, Type, ArrowRight, Star, Heart, Circle, Square as SquareIcon, Triangle } from 'lucide-react'
+import { Upload, Play, Pause, Square, Plus, Trash2, Camera, MapPin, Mountain, Plane, Eye, Image, Type, ArrowRight, Star, Heart, Circle, Square as SquareIcon, Triangle, Move3D, Search } from 'lucide-react'
 import { Keyframe } from '../types'
 import { FlightMode } from '../hooks/useTrailAnimation'
 import * as Cesium from 'cesium'
@@ -14,15 +14,22 @@ interface ControlPanelProps {
   onAddText?: (text: string, position: any) => void
   onKMLVisibilityChange?: (visible: boolean) => void
   onAnimationSettingsChange?: (settings: PathAnimationSettings) => void
-  onPlayTrail?: () => void
-  onClearTrail?: () => void
+  onPreviewTrail?: () => void
+  onStopPreview?: () => void
+  onStopAndClear?: () => void
+  onOpenSettings?: () => void
+  isPreviewMode?: boolean
 }
+
+export type LineEffectType = 'glow' | 'solid' | 'dashed' | 'arrow' | 'gradient'
 
 export interface PathAnimationSettings {
   lineWidth: number
   glowIntensity: number
   color: string
   duration: number
+  smoothMode: boolean
+  lineEffect: LineEffectType
 }
 
 const ControlPanel: React.FC<ControlPanelProps> = ({
@@ -35,8 +42,11 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
   onAddText,
   onKMLVisibilityChange,
   onAnimationSettingsChange,
-  onPlayTrail,
-  onClearTrail
+  onPreviewTrail,
+  onStopPreview,
+  onStopAndClear,
+  onOpenSettings,
+  isPreviewMode = false
 }) => {
   const [selectedTool, setSelectedTool] = useState<'none' | 'icon' | 'text' | 'arrow'>('none')
   const [selectedIcon, setSelectedIcon] = useState<string>('star')
@@ -46,7 +56,9 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
     lineWidth: 8,
     glowIntensity: 0.3,
     color: '#00FFFF',
-    duration: 30
+    duration: 30,
+    smoothMode: false, // 默认为非平滑模式，平滑模式存在显示问题待修复
+    lineEffect: 'glow'
   })
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -172,126 +184,88 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
         </div>
       )}
 
-      {/* 路径动画设置 */}
+      {/* 路径动画列表 */}
       {kmlData && (
         <div className="section">
           <h3 className="section-title">
             <Play size={18} />
-            路径动画设置
+            路径动画
           </h3>
-          
-          <div className="animation-settings">
-            {/* 线宽设置 */}
-            <div className="setting-group">
-              <label>线宽: {animationSettings.lineWidth}px</label>
-              <input
-                type="range"
-                min="1"
-                max="20"
-                step="1"
-                value={animationSettings.lineWidth}
-                onChange={(e) => handleAnimationSettingChange('lineWidth', Number(e.target.value))}
-                className="range-input"
-              />
-            </div>
 
-            {/* 辉光强度设置 */}
-            <div className="setting-group">
-              <label>辉光强度: {(animationSettings.glowIntensity * 100).toFixed(0)}%</label>
-              <input
-                type="range"
-                min="0"
-                max="1"
-                step="0.1"
-                value={animationSettings.glowIntensity}
-                onChange={(e) => handleAnimationSettingChange('glowIntensity', Number(e.target.value))}
-                className="range-input"
-              />
-            </div>
-
-            {/* 颜色设置 */}
-            <div className="setting-group">
-              <label>路径颜色:</label>
-              <div className="color-picker-group">
-                <input
-                  type="color"
-                  value={animationSettings.color}
-                  onChange={(e) => handleAnimationSettingChange('color', e.target.value)}
-                  className="color-input"
-                />
-                <span className="color-value">{animationSettings.color}</span>
+          <div className="animation-list">
+            <div className="animation-item">
+              <div className="item-info">
+                <div className="item-name">路径动画 1</div>
+                <div className="item-details">
+                  <span className="duration">{animationSettings.duration}秒</span>
+                  <span className="color-indicator" style={{ backgroundColor: animationSettings.color }}></span>
+                  <span className="point-count">{kmlData.pathPoints.length}点</span>
+                </div>
               </div>
-            </div>
 
-            {/* 动画时长设置 */}
-            <div className="setting-group">
-              <label>动画时长: {animationSettings.duration}秒</label>
-              <input
-                type="range"
-                min="5"
-                max="120"
-                step="5"
-                value={animationSettings.duration}
-                onChange={(e) => handleAnimationSettingChange('duration', Number(e.target.value))}
-                className="range-input"
-              />
-            </div>
-
-            {/* 预设颜色 */}
-            <div className="setting-group">
-              <label>快速颜色:</label>
-              <div className="preset-colors">
-                {[
-                  { name: '青色', value: '#00FFFF' },
-                  { name: '红色', value: '#FF0000' },
-                  { name: '绿色', value: '#00FF00' },
-                  { name: '蓝色', value: '#0000FF' },
-                  { name: '黄色', value: '#FFFF00' },
-                  { name: '紫色', value: '#FF00FF' },
-                  { name: '橙色', value: '#FF8000' },
-                  { name: '白色', value: '#FFFFFF' }
-                ].map(color => (
+              <div className="item-actions">
+                {/* 预览/停止按钮 */}
+                {!isPreviewMode ? (
                   <button
-                    key={color.value}
-                    onClick={() => handleAnimationSettingChange('color', color.value)}
-                    className={`preset-color ${animationSettings.color === color.value ? 'active' : ''}`}
-                    style={{ backgroundColor: color.value }}
-                    title={color.name}
-                  />
-                ))}
+                    onClick={onPreviewTrail}
+                    className="action-btn preview-btn"
+                    title="预览动画"
+                  >
+                    <Search size={14} />
+                  </button>
+                ) : (
+                  <button
+                    onClick={onStopPreview}
+                    className="action-btn stop-preview-btn"
+                    title="结束预览"
+                  >
+                    <Square size={14} />
+                  </button>
+                )}
+
+                {/* 拖拽句柄 */}
+                <div
+                  draggable={true}
+                  onDragStart={(e) => {
+                    const dragData = {
+                      type: 'path-animation',
+                      data: {
+                        pathPoints: kmlData?.pathPoints || [],
+                        settings: animationSettings,
+                        duration: animationSettings.duration,
+                        name: '路径动画 1'
+                      }
+                    }
+                    e.dataTransfer.setData('text/plain', JSON.stringify(dragData))
+                    e.dataTransfer.effectAllowed = 'copy'
+                  }}
+                  className="action-btn drag-handle"
+                  title="拖拽到轨道"
+                >
+                  <Move3D size={14} />
+                </div>
+
+                {/* 设置按钮 */}
+                <button
+                  onClick={onOpenSettings}
+                  className="action-btn settings-btn"
+                  title="编辑设置"
+                  disabled={!onOpenSettings}
+                >
+                  <Plus size={14} />
+                </button>
               </div>
             </div>
 
-            {/* 预览说明 */}
-            <div className="animation-preview">
-              <div className="preview-info">
-                <small>
-                  动画将以 <strong>{animationSettings.lineWidth}px</strong> 线宽、
-                  <strong>{(animationSettings.glowIntensity * 100).toFixed(0)}%</strong> 辉光强度、
-                  <span className="color-preview" style={{ backgroundColor: animationSettings.color }}></span> 颜色
-                  播放 <strong>{animationSettings.duration}秒</strong>
-                </small>
-              </div>
-            </div>
-
-            {/* 动画控制按钮 */}
-            <div className="animation-controls">
+            {/* 快速操作 */}
+            <div className="quick-actions">
               <button
-                onClick={onPlayTrail}
-                className="btn btn-primary animation-btn"
-                disabled={!onPlayTrail}
+                onClick={onStopAndClear}
+                className="btn btn-secondary btn-xs"
+                disabled={!onStopAndClear}
               >
-                <Play size={16} />
-                播放路径动画
-              </button>
-              
-              <button
-                onClick={onClearTrail}
-                className="btn btn-secondary animation-btn"
-                disabled={!onClearTrail}
-              >
-                <Square size={16} />
-                清除动画
+                <Square size={12} />
+                停止并清除
               </button>
             </div>
           </div>

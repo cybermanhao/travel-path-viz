@@ -1,0 +1,84 @@
+.bezier-curve-editor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.bezier-canvas {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bezier-canvas:hover {
+  border-color: rgba(79, 195, 247, 0.5);
+  box-shadow: 0 0 10px rgba(79, 195, 247, 0.2);
+}
+
+.bezier-canvas.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bezier-canvas.disabled:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+
+.bezier-values {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  user-select: all;
+}
+
+.bezier-label {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.bezier-value {
+  color: #4fc3f7;
+  font-weight: bold;
+  margin: 0 2px;
+}
+
+.bezier-value:not(:last-of-type)::after {
+  content: ',';
+  color: rgba(255, 255, 255, 0.7);
+  margin-left: 2px;
+}
+
+/* 预设按钮样式 */
+.bezier-presets {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.bezier-preset-btn {
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bezier-preset-btn:hover {
+  background: rgba(79, 195, 247, 0.2);
+  border-color: rgba(79, 195, 247, 0.4);
+}
+
+.bezier-preset-btn.active {
+  background: rgba(79, 195, 247, 0.3);
+  border-color: #4fc3f7;
+}
